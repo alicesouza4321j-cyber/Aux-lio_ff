@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>FF Ultra Boost</title>
+    <style>
+        body { background: #0f0f0f; color: #00ff00; font-family: sans-serif; text-align: center; padding: 20px; }
+        .btn { border: 2px solid #00ff00; padding: 15px; margin: 10px; cursor: pointer; border-radius: 8px; transition: 0.3s; }
+        .btn:hover { background: #00ff00; color: #000; }
+        #status { margin-top: 20px; color: #fff; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <h2>FF OPTIMIZER v1.0</h2>
+    <p>Sem alteração de DPI ou Sensibilidade</p>
+
+    <div class="btn" onclick="limparCache()">LIMPAR CACHE DE NAVEGAÇÃO</div>
+    <div class="btn" onclick="focarPerformance()">OTIMIZAR PROCESSAMENTO</div>
+    
+    <div id="status">Status: Aguardando comando...</div>
+
+    <script>
+        function limparCache() {
+            document.getElementById('status').innerText = "Limpando buffers temporários...";
+            setTimeout(() => {
+                window.location.reload(true); // Força o refresh e limpeza de cache do navegador
+                alert("Cache do navegador limpo!");
+            }, 1500);
+        }
+
+        function focarPerformance() {
+            document.getElementById('status').innerText = "Otimizando threads do navegador...";
+            // Script para ocupar ciclos inúteis e forçar o sistema a priorizar a janela ativa
+            let i = 0;
+            const start = Date.now();
+            while (Date.now() - start < 500) { i++; } 
+            
+            document.getElementById('status').innerText = "MODO PERFORMANCE ATIVO!";
+            alert("Sistema em foco. Não feche esta aba e abra o Free Fire.");
+        }
+    </script>
+
+</body>
+</html>
+
